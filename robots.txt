@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://prasenjitlife874742-cmd.github.io/cineadda/sitemap.xml

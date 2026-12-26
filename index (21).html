@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cine Adda</title>
+<meta name="description" content="আজ রাতে কী দেখবেন? ট্রেলার দেখুন, আমার রায় পড়ুন। What to watch tonight? Trailers and honest reviews.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cine Adda">
+<meta property="og:title" content="Cine Adda - আজ রাতে কী দেখবেন? What to watch tonight?">
+<meta property="og:description" content="ট্রেলার দেখুন, আমার রায় পড়ুন। Watch the trailer, read my take.">
+<meta property="og:url" content="https://prasenjitlife874742-cmd.github.io/cineadda/">
+<meta property="og:image" content="https://prasenjitlife874742-cmd.github.io/cineadda/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://prasenjitlife874742-cmd.github.io/cineadda/">
+<meta name="theme-color" content="#0d0a12">
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0a12;--card:#19131f;--ink:#f6efe6;--mut:#a99db0;--red:#ff3d5a;--gold:#ffc53d}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Hind Siliguri',sans-serif;line-height:1.5}
+h1,h2,.logo{font-family:'Bebas Neue','Hind Siliguri',sans-serif;letter-spacing:1px;line-height:1.1}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
+.logo{font-size:28px;color:var(--gold)}
+button{font:inherit;cursor:pointer;border:0;border-radius:30px;padding:7px 16px;background:var(--card);color:var(--ink)}
+button.on{background:var(--red);color:#fff}
+.bulbs{height:10px;background:radial-gradient(circle,var(--gold) 3px,transparent 4px) 0 0/22px 10px;animation:b 1s steps(2) infinite}
+@keyframes b{50%{background-position:11px 0}}
+@media (prefers-reduced-motion:reduce){.bulbs{animation:none}}
+.hero{padding:48px 16px;text-align:center;background:radial-gradient(ellipse at 50% 0,#5a1430,var(--bg) 70%)}
+.hero h1{font-size:clamp(40px,11vw,84px)}
+.hero p{color:var(--mut);margin-bottom:18px}
+input{font:inherit;width:100%;max-width:420px;padding:12px 18px;border-radius:30px;border:1px solid #3a2c45;background:var(--card);color:var(--ink)}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:14px 16px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:0 16px 40px}
+.m{background:var(--card);border-radius:14px;overflow:hidden;padding:0;text-align:left;transition:transform .2s}
+.m:hover{transform:translateY(-6px)}
+.p{aspect-ratio:2/3;background:linear-gradient(160deg,#7a1f45,#241247) center/cover;display:flex;align-items:center;justify-content:center;font-size:44px}
+.t{padding:8px 10px}.s{color:var(--gold)}.mut{color:var(--mut);font-size:14px}
+dialog{width:min(640px,94vw);max-height:92vh;border:0;border-radius:18px;background:var(--card);color:var(--ink);padding:16px}
+dialog::backdrop{background:#000c}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin:10px 0}
+.ott{display:inline-block;color:#fff;font-weight:600;font-size:14px;padding:5px 12px;border-radius:8px}.ots{display:flex;flex-wrap:wrap;gap:8px}.ots a{text-decoration:none}.pk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pk label{cursor:pointer}.pk input{display:none;margin:0;width:auto}.pk .ott{opacity:.35;border:2px solid transparent}.pk input:checked+.ott{opacity:1;border-color:#fff}
+.sc{display:flex;gap:8px;overflow-x:auto;margin-top:10px}.sc img{height:110px;border-radius:8px}
+footer{text-align:center;color:var(--mut);padding:20px}
+#ad input,#ad select,#ad textarea{font:inherit;width:100%;max-width:none;margin-top:8px;padding:10px 14px;border-radius:12px;border:1px solid #3a2c45;background:var(--bg);color:var(--ink)}
+#ad button{margin:8px 6px 0 0}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #3a2c45;margin-top:8px}
+</style>
+</head>
+<body>
+<header><div class="logo">🎬 CINE ADDA</div><div><button id="bn" onclick="setLang(0)">বাংলা</button> <button id="en" onclick="setLang(1)">EN</button></div></header>
+<div class="bulbs"></div>
+<section class="hero"><h1 id="h"></h1><p id="sub"></p><input id="q" oninput="draw()"></section>
+<div id="chips"></div>
+<main id="grid"></main>
+<dialog id="d"></dialog>
+<dialog id="ad">
+<h2>Admin</h2>
+<div id="out"><button type="button" class="on" id="login">Google se login</button></div>
+<div id="in" hidden>
+<form id="f">
+<input name="name" placeholder="Film ka naam" required>
+<input name="genre" placeholder="Genre (Action, Comedy…)" required>
+<select name="stars"><option value="5">★★★★★</option><option value="4" selected>★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select>
+<div class="pk" id="pk"></div>
+<input name="trailer" type="url" placeholder="YouTube trailer link">
+<input name="poster" type="url" placeholder="Poster link (optional)">
+<textarea name="bn" rows="3" placeholder="বাংলা রিভিউ"></textarea>
+<textarea name="en" rows="3" placeholder="English review"></textarea>
+<button class="on">Save</button><button type="button" id="new">Clear</button>
+</form>
+<div id="list"></div>
+<button type="button" id="logout">Logout</button>
+</div>
+<p id="msg" class="s"></p>
+<button type="button" onclick="this.closest('dialog').close()">Band karein</button>
+</dialog>
+<footer>© Cine Adda · <button id="open">Admin</button></footer>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {getFirestore,collection,doc,addDoc,updateDoc,deleteDoc,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyBRBV0sIqORHR9V3gS4tl_Z41Aue7wmvME",authDomain:"cineadda-f7f8c.firebaseapp.com",projectId:"cineadda-f7f8c",storageBucket:"cineadda-f7f8c.firebasestorage.app",messagingSenderId:"711890983680",appId:"1:711890983680:web:ba851cbf249ac5a03ff1e5"});
+const auth=getAuth(app),db=getFirestore(app),col=collection(db,"movies");
+let MOVIES=[];
+const OTT=[["Netflix","#e50914","https://www.netflix.com"],["Prime Video","#00a8e1","https://www.primevideo.com"],["JioHotstar","#1f3bb3","https://www.hotstar.com"],["ZEE5","#8230c6","https://www.zee5.com"],["SonyLIV","#2b2b2b","https://www.sonyliv.com"],["Hoichoi","#e8174a","https://www.hoichoi.tv"],["Aha","#f26522","https://www.aha.video"],["Sun NXT","#f7931e","https://www.sunnxt.com"],["Apple TV+","#555","https://tv.apple.com"],["MX Player","#1c8ef9","https://www.mxplayer.in"],["YouTube","#ff0000","https://www.youtube.com"],["Lionsgate Play","#d4a017","https://www.lionsgateplay.com"],["Eros Now","#c4161c","https://erosnow.com"],["Cinema hall","#6b4fa0",""]];
+const ottOf=n=>OTT.find(o=>o[0]===n);
+const badge=n=>{const o=ottOf(n)||[n,"#444",""];const t='<span class="ott" style="background:'+o[1]+'">'+esc(o[0])+'</span>';return o[2]?'<a href="'+o[2]+'" target="_blank" rel="noopener">'+t+'</a>':t};
+const T={h:["আজ রাতে কী দেখবেন?","What to watch tonight?"],sub:["ট্রেলার দেখুন, আমার রায় পড়ুন","Watch the trailer, read my take"],q:["সিনেমা খুঁজুন…","Search movies…"],all:["সব","All"],where:["কোথায় দেখবেন","Where to watch"],close:["বন্ধ","Close"],none:["কিছু পাওয়া যায়নি","Nothing found"]};
+let L=0,G="";
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const yt=u=>(String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)||[])[1];
+const img=m=>m.poster||(yt(m.trailer)?"https://img.youtube.com/vi/"+yt(m.trailer)+"/hqdefault.jpg":"");
+const stars=n=>{n=Math.max(0,Math.min(5,Math.round(+n||0)));return "★".repeat(n)+"☆".repeat(5-n)};
+function setLang(i){L=i;$("bn").className=i?"":"on";$("en").className=i?"on":"";document.documentElement.lang=i?"en":"bn";$("h").textContent=T.h[L];$("sub").textContent=T.sub[L];$("q").placeholder=T.q[L];draw()}
+function genre(g){G=g;draw()}
+function draw(){
+ $("chips").innerHTML=["",...new Set(MOVIES.map(m=>m.genre))].map(g=>'<button class="'+(g===G?"on":"")+'" data-g="'+esc(g)+'" onclick="genre(this.dataset.g)">'+esc(g||T.all[L])+'</button>').join("");
+ const q=$("q").value.toLowerCase();
+ $("grid").innerHTML=MOVIES.map((m,i)=>(G&&m.genre!==G)||!m.name.toLowerCase().includes(q)?"":'<button class="m" onclick="show('+i+')"><div class="p"'+(img(m)?' style="background-image:url(\''+esc(img(m))+'\')">':">🎞️")+'</div><div class="t"><b>'+esc(m.name)+'</b><div class="s">'+stars(m.stars)+'</div><div class="mut">'+esc(m.genre)+'</div></div></button>').join("")||"<p>"+T.none[L]+"</p>";
+}
+const wh=m=>Array.isArray(m.where)?m.where:(m.where?[m.where]:[]);
+function show(i){const m=MOVIES[i],v=yt(m.trailer);
+ $("d").innerHTML='<h2>'+esc(m.name)+'</h2><div class="s">'+stars(m.stars)+'</div>'+(v?'<iframe src="https://www.youtube-nocookie.com/embed/'+v+'" allow="encrypted-media;picture-in-picture" allowfullscreen></iframe>':"")+'<p>'+esc((m.review||[])[L]||(m.review||[])[1-L]||"")+'</p><p class="mut">'+T.where[L]+':</p><div class="ots">'+wh(m).map(badge).join("")+'</div><br><button class="on" onclick="this.closest(\'dialog\').close()">'+T.close[L]+'</button>';
+ $("d").showModal()}
+$("d").addEventListener("close",()=>$("d").innerHTML="");
+Object.assign(window,{setLang,genre,show,draw});
+setLang(0);
+
+$("pk").innerHTML=OTT.map(o=>'<label><input type="checkbox" value="'+esc(o[0])+'"><span class="ott" style="background:'+o[1]+'">'+esc(o[0])+'</span></label>').join("");
+const picks=()=>[...document.querySelectorAll("#pk input:checked")].map(c=>c.value);
+const f=$("f"); let editId=null;
+const say=t=>$("msg").textContent=t;
+const fail=e=>say(e.code==="permission-denied"?"Permission nahi hai. Rules aur admin email check karein.":"Error: "+(e.code||e.message));
+const clear=()=>{editId=null;f.reset();document.querySelectorAll("#pk input").forEach(c=>c.checked=false)};
+function list(){$("list").innerHTML=MOVIES.map(m=>'<div class="row"><span>'+esc(m.name)+'</span><span><button type="button" data-e="'+m.id+'">Edit</button><button type="button" data-d="'+m.id+'">Delete</button></span></div>').join("")}
+onSnapshot(col,s=>{MOVIES=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.created?.seconds??1e12)-(a.created?.seconds??1e12));draw();list()},fail);
+onAuthStateChanged(auth,u=>{$("out").hidden=!!u;$("in").hidden=!u;say(u?u.email:"")});
+$("open").onclick=()=>$("ad").showModal();
+$("login").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(fail);
+$("logout").onclick=()=>signOut(auth);
+$("new").onclick=clear;
+f.onsubmit=async e=>{e.preventDefault();
+ const v=Object.fromEntries(new FormData(f));
+ const m={name:v.name.trim(),genre:v.genre.trim(),stars:+v.stars,where:picks(),trailer:v.trailer.trim(),poster:v.poster.trim(),review:[v.bn.trim(),v.en.trim()]};
+ say("Save ho raha hai…");
+ try{editId?await updateDoc(doc(db,"movies",editId),m):await addDoc(col,{...m,created:serverTimestamp()});clear();say("Save ho gaya ✅")}catch(x){fail(x)}
+};
+$("list").onclick=async e=>{const {e:ed,d}=e.target.dataset;
+ if(ed){const m=MOVIES.find(x=>x.id===ed);editId=ed;const w=wh(m);document.querySelectorAll("#pk input").forEach(c=>c.checked=w.includes(c.value));for(const k of ["name","genre","stars","trailer","poster"])f.elements[k].value=m[k]??"";f.elements.bn.value=m.review?.[0]??"";f.elements.en.value=m.review?.[1]??"";f.scrollIntoView()}
+ if(d&&confirm("Delete karein?"))try{await deleteDoc(doc(db,"movies",d));if(editId===d)clear()}catch(x){fail(x)}
+};
+</script>
+</body>
+</html>
